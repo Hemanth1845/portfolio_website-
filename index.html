@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravada Hemanth — Full-Stack &amp; AI Engineer</title>
+  <meta name="description" content="3D Interactive Portfolio of Ravada Hemanth — B.Tech CSE (9.41 CGPA), TCS Prime Select, Full-Stack Developer & AI/RAG Engineer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ravada Hemanth — Full-Stack & AI Engineer" />
+  <meta property="og:description" content="B.Tech CSE (9.41 CGPA) • TCS Prime Selected • MERN, Spring Boot, LangChain RAG & 6x Certified Cloud/AI Developer." />
+  <meta property="og:image" content="img.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ravada Hemanth — Full-Stack & AI Engineer" />
+  <meta name="twitter:description" content="Interactive 3D Portfolio with Full-Stack, RAG AI & Computer Vision engineering case studies." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffffff'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23090b10'%3ERH%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="global.css" />
+</head>
+<body>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- 3D CUBE PRELOADER -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-scene">
+      <div class="cube-3d">
+        <div class="cube-face cube-front">RH</div>
+        <div class="cube-face cube-back">AI</div>
+        <div class="cube-face cube-right">DEV</div>
+        <div class="cube-face cube-left">RAG</div>
+        <div class="cube-face cube-top">MERN</div>
+        <div class="cube-face cube-bottom">JAVA</div>
+      </div>
+    </div>
+    <p class="preloader-label">RAVADA HEMANTH &bull; LOADING EXPERIENCE</p>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="logo-badge" aria-label="Ravada Hemanth Home">RH</a>
+
+    <nav class="header-links" aria-label="Quick Navigation">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#proof">Coding</a>
+      <a href="#experience">Experience</a>
+      <a href="#social-work">Social Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Open Command Palette">
+        <span>Quick Jump</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button class="menu-trigger" id="menuOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <div class="drawer-brand">
+        <span class="logo-badge logo-badge--sm">RH</span>
+        <span class="drawer-name">Hemanth</span>
+      </div>
+      <button class="drawer-close" id="menuCloseBtn" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Primary Navigation">
+      <a href="#home" class="drawer-link">Home</a>
+      <a href="#about" class="drawer-link">About Me</a>
+      <a href="#education" class="drawer-link">Education</a>
+      <a href="#achievements" class="drawer-link">Key Achievements</a>
+      <a href="#skills" class="drawer-link">Technical Skills</a>
+      <a href="#projects" class="drawer-link">Projects</a>
+      <a href="#proof" class="drawer-link">DSA &amp; Open Source</a>
+      <a href="#experience" class="drawer-link">Experience &amp; Certs</a>
+      <a href="#dossier" class="drawer-link">Resume Dossier</a>
+      <a href="#social-work" class="drawer-link">Social Work</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+    </nav>
+
+    <a href="resume_hemanth.pdf" download="Ravada_Hemanth_Resume.pdf" class="drawer-cta">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>Download Resume</span>
+    </a>
+
+    <div class="drawer-footer">
+      <div class="drawer-meta">
+        <p class="drawer-meta-title">Location</p>
+        <p class="drawer-meta-text">KL University, Vijayawada, India</p>
+      </div>
+      <div class="drawer-meta">
+        <p class="drawer-meta-text">Open to internships &amp; full-time roles</p>
+        <a href="tel:+919014189399" class="drawer-accent-link">+91 9014189399</a>
+        <a href="mailto:2300032944cseelge@gmail.com" class="drawer-accent-link">2300032944cseelge@gmail.com</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section" id="home">
+      <svg class="swirl-accent swirl-accent--hero" viewBox="0 0 190 142" fill="none" aria-hidden="true">
+        <path class="swirl-path" pathLength="1" d="M -15 74 C 16 74, 34 134, 8 134 C -18 134, -18 52, 26 52 C 64 52, 94 130, 68 130 C 42 130, 32 12, 96 12 C 148 12, 160 130, 134 130 C 108 130, 118 42, 178 -6" />
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="status-dot"></span>
+            <span>TCS PRIME SELECTED &bull; 9.41 CGPA &bull; B.TECH CSE</span>
+          </div>
+          <h1 class="hero-name reveal">Ravada Hemanth</h1>
+          <div class="hero-role-wrap reveal" aria-live="polite">
+            <span class="hero-role" id="rotatingRole">Full-Stack Developer</span>
+          </div>
+          <p class="hero-sub reveal">
+            Computer Science Engineering student at KL University building full-stack web platforms,
+            scalable REST APIs, and AI-powered RAG systems with React, Node.js, Spring Boot, and PyTorch.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn-primary"><span>Explore Projects</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="resume_hemanth.pdf" download="Ravada_Hemanth_Resume.pdf" class="btn-ghost"><span>Download Resume</span></a>
+          </div>
+        </div>
+
+        <div class="hero-orbital-wrap reveal" data-tilt data-tilt-max="16">
+          <div class="gyro-stage">
+            <div class="gyro-ring gyro-ring--1"></div>
+            <div class="gyro-ring gyro-ring--2"></div>
+            <div class="gyro-ring gyro-ring--3"></div>
+            <a href="#achievements" class="spin-badge" aria-label="Scroll to Key Achievements">
+              <svg viewBox="0 0 200 200" class="spin-badge-svg" aria-hidden="true">
+                <defs><path id="heroCirclePath" d="M 100, 100 m -74, 0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" /></defs>
+                <circle cx="100" cy="100" r="95" class="spin-badge-outline" />
+                <circle cx="100" cy="100" r="56" class="spin-badge-outline" />
+                <text class="spin-badge-text"><textPath href="#heroCirclePath" startOffset="0%">FULL-STACK &bull; AI ENGINEER &bull; TCS PRIME &bull;</textPath></text>
+              </svg>
+              <span class="spin-badge-center">
+                <img src="img.jpeg">
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-stats reveal">
+        <div class="stat-card" data-tilt data-tilt-max="10"><div class="card-glare"></div><strong>9.41</strong><span>B.Tech CSE CGPA &bull; KL University</span></div>
+        <div class="stat-card" data-tilt data-tilt-max="10"><div class="card-glare"></div><strong>TCS Prime</strong><span>High-Performance Engineering Cadre</span></div>
+        <div class="stat-card" data-tilt data-tilt-max="10"><div class="card-glare"></div><strong>45+</strong><span>Verified Stack &amp; AI Technologies</span></div>
+        <div class="stat-card" data-tilt data-tilt-max="10"><div class="card-glare"></div><strong>6x Certified</strong><span>Cloud &bull; AI &bull; Developer &bull; RPA</span></div>
+      </div>
+    </section>
+
+    <!-- ==================== A LITTLE ABOUT ME ==================== -->
+    <section class="about-section section" id="about">
+      <svg class="swirl-accent swirl-accent--right" viewBox="0 0 190 142" fill="none" aria-hidden="true">
+        <path class="swirl-path" pathLength="1" d="M -15 74 C 16 74, 34 134, 8 134 C -18 134, -18 52, 26 52 C 64 52, 94 130, 68 130 C 42 130, 32 12, 96 12 C 148 12, 160 130, 134 130 C 108 130, 118 42, 178 -6" />
+      </svg>
+
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--blue">BACKGROUND &amp; JOURNEY</span>
+          <h2 class="section-title">A Little About Me</h2>
+          <span class="heading-bar" aria-hidden="true"></span>
+        </div>
+
+        <div class="about-layout">
+          <!-- Left Profile & Interests Column -->
+          <div class="about-profile-card reveal" data-tilt data-tilt-max="6">
+            <div class="card-glare"></div>
+            <div class="profile-top-box">
+              <div class="about-avatar-wrap">
+                <div class="about-badge about-badge--compact" aria-hidden="true">
+                  <svg viewBox="0 0 200 200" class="spin-badge-svg">
+                    <defs><path id="aboutCirclePath" d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" /></defs>
+                    <text class="about-badge-text"><textPath href="#aboutCirclePath" startOffset="0%">KL UNIVERSITY &bull; 9.41 CGPA &bull; B.TECH CSE &bull;</textPath></text>
+                  </svg>
+                  <span class="about-badge-center">RH</span>
+                </div>
+                <div class="about-photo-circle">
+                  <img src="img.jpeg" alt="Ravada Hemanth" class="about-photo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <div class="about-photo-fallback" style="display:none;"><span>RH</span></div>
+                </div>
+              </div>
+
+              <h3 class="profile-name">Ravada Hemanth</h3>
+              <p class="profile-sub">KL University &bull; B.Tech CSE</p>
+              <div class="profile-status">
+                <span>Status: ACTIVE</span>
+                <strong class="status-avail"><i aria-hidden="true"></i>Available</strong>
+              </div>
+            </div>
+
+            <div class="interests-block">
+              <p class="interests-label">TECHNICAL INTERESTS</p>
+              <div class="interest-pills">
+                <span>Software Engineering</span>
+                <span>Backend Systems</span>
+                <span>Full-Stack Applications</span>
+                <span>Generative AI &amp; RAG</span>
+                <span>REST APIs &amp; Microservices</span>
+                <span>Database Optimization</span>
+              </div>
+            </div>
+
+            <div class="profile-mini-grid">
+              <div class="mini-info-card">
+                <span class="mini-info-kicker mini-info-kicker--blue">Education</span>
+                <strong>KL University</strong>
+                <small>B.Tech CSE</small>
+              </div>
+              <div class="mini-info-card mini-info-card--gold">
+                <span class="mini-info-kicker mini-info-kicker--gold">Achievement</span>
+                <strong>TCS Prime</strong>
+                <small>Selected</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Story & Highlights Column -->
+          <div class="about-story-col">
+            <div class="about-story-card reveal">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <h3 class="about-headline">
+                Engineering with <span class="editorial-underline">Curiosity, Precision</span>, and Purpose
+              </h3>
+              <p class="about-bio">
+                I'm <strong>Ravada Hemanth</strong>, a Computer Science Engineering student at
+                <span class="text-cyan">KL University</span> with a strong interest in software engineering,
+                backend development, full-stack applications, and Generative AI.
+              </p>
+              <p class="about-bio">
+                I enjoy building practical applications, designing efficient backend systems, and exploring
+                how AI can solve real-world problems. I have hands-on experience with
+                <strong>Java, Python, JavaScript, React.js, Node.js, Express.js, Spring Boot, MongoDB, REST APIs, and AI/RAG technologies</strong>.
+              </p>
+              <blockquote class="about-goal-quote">
+                My goal is to become a skilled software engineer who builds scalable, reliable, and
+                impactful technology solutions.
+              </blockquote>
+              <p class="signature">Ravada Hemanth</p>
+            </div>
+
+            <div class="about-kpi-grid reveal">
+              <div class="kpi-tile" data-tilt data-tilt-max="10">
+                <div class="card-glare"></div>
+                <strong class="kpi-val kpi-val--blue">9.41</strong>
+                <span class="kpi-title">CGPA</span>
+                <small>KL University</small>
+              </div>
+              <div class="kpi-tile" data-tilt data-tilt-max="10">
+                <div class="card-glare"></div>
+                <strong class="kpi-val kpi-val--gold">TCS Prime</strong>
+                <span class="kpi-title">Selected</span>
+                <small>Top Tier Role</small>
+              </div>
+              <div class="kpi-tile" data-tilt data-tilt-max="10">
+                <div class="card-glare"></div>
+                <strong class="kpi-val kpi-val--purple">4+</strong>
+                <span class="kpi-title">Featured Projects</span>
+                <small>Full-Stack &amp; AI</small>
+              </div>
+              <div class="kpi-tile" data-tilt data-tilt-max="10">
+                <div class="card-glare"></div>
+                <strong class="kpi-val kpi-val--teal">1</strong>
+                <span class="kpi-title">Internship</span>
+                <small>Edunet Frontend</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="education-section section" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--purple">ACADEMIC FOUNDATION</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-desc">
+            Consistently outstanding academic trajectory reflecting discipline, analytical thinking, and foundational mastery.
+          </p>
+          <span class="heading-bar" aria-hidden="true"></span>
+        </div>
+
+        <div class="edu-cards-grid">
+          <!-- Card 1: B.Tech -->
+          <article class="edu-card edu-card--featured reveal" data-tilt data-tilt-max="8">
+            <div class="card-glare"></div>
+            <div class="edu-card-top">
+              <span class="edu-icon-box edu-icon-box--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L2 8.5l10 5.5 10-5.5L12 3z"/><path d="M6 11v5.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V11"/></svg>
+              </span>
+              <div class="edu-score">
+                <strong class="score-blue">9.41</strong>
+                <span>CGPA</span>
+              </div>
+            </div>
+
+            <h3 class="edu-degree">Bachelor of Technology &mdash; Computer Science and Engineering</h3>
+            <p class="edu-school">KL University, Vijayawada</p>
+            <p class="edu-loc">Vijayawada, Andhra Pradesh</p>
+
+            <div class="edu-coursework">
+              <p class="edu-cw-label">RELEVANT COURSEWORK:</p>
+              <div class="edu-cw-tags">
+                <span>Data Structures &amp; Algorithms</span>
+                <span>Operating Systems</span>
+                <span>DBMS</span>
+                <span>Object-Oriented Programming</span>
+              </div>
+            </div>
+
+            <div class="edu-card-foot">
+              <span>Academic Distinction</span>
+              <strong class="edu-verified">&#9733; Verified</strong>
+            </div>
+          </article>
+
+          <!-- Card 2: Intermediate -->
+          <article class="edu-card reveal" data-tilt data-tilt-max="8">
+            <div class="card-glare"></div>
+            <div class="edu-card-top">
+              <span class="edu-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L2 8.5l10 5.5 10-5.5L12 3z"/><path d="M6 11v5.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V11"/></svg>
+              </span>
+              <div class="edu-score">
+                <strong>94.3%</strong>
+                <span>PERCENTAGE</span>
+              </div>
+            </div>
+
+            <h3 class="edu-degree">Intermediate &mdash; MPC (Mathematics, Physics, Chemistry)</h3>
+            <p class="edu-school">Sri Chaitanya Junior College, Srikakulam</p>
+            <p class="edu-loc">Srikakulam, Andhra Pradesh</p>
+
+            <div class="edu-card-foot">
+              <span>Academic Distinction</span>
+              <strong class="edu-verified">&#9733; Verified</strong>
+            </div>
+          </article>
+
+          <!-- Card 3: SSC -->
+          <article class="edu-card reveal" data-tilt data-tilt-max="8">
+            <div class="card-glare"></div>
+            <div class="edu-card-top">
+              <span class="edu-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L2 8.5l10 5.5 10-5.5L12 3z"/><path d="M6 11v5.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V11"/></svg>
+              </span>
+              <div class="edu-score">
+                <strong>98%</strong>
+                <span>PERCENTAGE</span>
+              </div>
+            </div>
+
+            <h3 class="edu-degree">Secondary School Certificate (SSC 10th)</h3>
+            <p class="edu-school">Board of Secondary Education</p>
+            <p class="edu-loc">Andhra Pradesh</p>
+
+            <div class="edu-card-foot">
+              <span>Academic Distinction</span>
+              <strong class="edu-verified">&#9733; Verified</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEY ACHIEVEMENTS (3D GOLD TROPHY) ==================== -->
+    <section class="achievements-section section" id="achievements">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--gold">KEY MILESTONE</span>
+          <h2 class="section-title">Key Achievements</h2>
+          <p class="section-desc">Recognized for algorithmic problem solving, software engineering acumen, and rigorous technical competence.</p>
+        </div>
+
+        <div class="achievement-card reveal">
+          <div class="achievement-3d-pane">
+            <canvas id="trophyCanvas" width="360" height="360" aria-label="Interactive 3D Gold Trophy Model"></canvas>
+            <span class="canvas-caption">Trophy &bull; Interactive 3D Gold Model (Drag to Rotate)</span>
+          </div>
+
+          <div class="achievement-info">
+            <span class="mini-badge mini-badge--gold">PREMIER PLACEMENT SELECTION</span>
+            <div class="achievement-title-row">
+              <h3>TCS PRIME</h3>
+              <span class="selected-pill">SELECTED</span>
+            </div>
+            <p class="achievement-subtitle">Tata Consultancy Services &bull; High-Performance Engineering Cadre</p>
+            <blockquote class="achievement-quote">
+              <p class="quote-lead">&ldquo;Selected for the <span>TCS Prime role</span>.&rdquo;</p>
+              <p>Earned selection through competitive technical assessments evaluating data structures, complex algorithms, system concepts, and analytical problem-solving.</p>
+            </blockquote>
+            <div class="achievement-checks">
+              <span>&#10003; Premier engineering tier</span>
+              <span>&#10003; DSA &amp; algorithmic excellence</span>
+              <span>&#10003; Rigorous technical interview</span>
+              <span>&#10003; KL University top performer</span>
+            </div>
+            <div class="achievement-footer">
+              <button type="button" class="btn-gold" id="celebrateBtn"><span aria-hidden="true">&#10024;</span><span>Celebrate Selection</span></button>
+              <small class="achievement-note">*Note: Candidate has been selected for TCS Prime role.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS (3D MESH + FILTER) ==================== -->
+    <section class="skills-section section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--purple">TECHNICAL CAPABILITIES</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-desc">A comprehensive, modern stack spanning full-stack development, distributed backend engineering, and artificial intelligence.</p>
+        </div>
+
+        <div class="skills-hero-card reveal">
+          <div class="mesh-pane">
+            <canvas id="techMeshCanvas" width="340" height="300" aria-label="Interactive 3D Tech Mesh Sphere"></canvas>
+            <span class="canvas-caption">3D Interactive Tech Mesh (Drag to Explore)</span>
+          </div>
+          <div class="mesh-info">
+            <span class="mini-badge mini-badge--cyan">STACK ARCHITECTURE</span>
+            <h3 class="mesh-title">Multi-Disciplinary Engineering Competencies</h3>
+            <p class="mesh-desc">
+              From object-oriented systems in <strong>Java</strong> and dynamic backend services in
+              <strong>Node.js &amp; Express.js</strong> to intelligent document retrieval pipelines powered by
+              <strong>LangChain &amp; RAG</strong>, every skill is backed by practical projects and verified coursework.
+            </p>
+            <div class="skill-search-row">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" /></svg>
+                <input type="search" id="skillSearch" placeholder="Search any skill (e.g. Spring Boot, PyTorch, RAG)..." autocomplete="off" />
+              </div>
+              <span class="verified-count" id="skillCountBadge">&bull; 45 Verified Technologies</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-tabs reveal" id="skillTabs" role="tablist" aria-label="Skill categories">
+          <button class="skill-tab is-active" data-cat="all" role="tab" aria-selected="true">All Categories</button>
+          <button class="skill-tab" data-cat="languages" role="tab" aria-selected="false">Programming Languages</button>
+          <button class="skill-tab" data-cat="frontend" role="tab" aria-selected="false">Frontend Development</button>
+          <button class="skill-tab" data-cat="backend" role="tab" aria-selected="false">Backend Architecture</button>
+          <button class="skill-tab" data-cat="databases" role="tab" aria-selected="false">Databases</button>
+          <button class="skill-tab" data-cat="aiml" role="tab" aria-selected="false">AI &amp; Machine Learning</button>
+          <button class="skill-tab" data-cat="cloud" role="tab" aria-selected="false">Tools &amp; Cloud Platforms</button>
+          <button class="skill-tab" data-cat="data" role="tab" aria-selected="false">Data Analysis &amp; Mathematics</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS ==================== -->
+    <section class="projects-section section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--cyan">ENGINEERING SHOWCASE</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">Click <strong>Case Study &rarr;</strong> on any project to inspect its visual system architecture, demo preview, credentials, and engineering trade-offs.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="proj-card reveal" data-tilt data-tilt-max="9" data-project="placement">
+            <div class="card-glare"></div>
+            <div class="proj-banner proj-banner--purple">
+              <div class="proj-banner-top"><span class="proj-icon-box">&lt;/&gt;</span><span class="live-chip live-chip--green"><i></i>Live on Render</span></div>
+              <div class="proj-banner-emblem"><span class="emblem-tag">Automated Prep Engine</span></div>
+            </div>
+            <div class="proj-content">
+              <span class="proj-kicker proj-kicker--purple">MERN STACK EDTECH PLATFORM</span>
+              <h3 class="proj-title">Automated Placement Preparation Portal</h3>
+              <p class="proj-desc">Centralized placement preparation platform helping students sharpen coding, aptitude, and interview readiness with personalized analytics.</p>
+              <p class="proj-feat-label">KEY FEATURES:</p>
+              <ul class="proj-features">
+                <li>Full-stack MERN deployment with interactive practice sessions and mock tests.</li>
+                <li>JWT authentication, role-based access, and secure CRUD workflows.</li>
+                <li>Personalized dashboards tracking topic accuracy and readiness trends.</li>
+              </ul>
+              <div class="proj-tags"><span>MERN Stack</span><span>MongoDB</span><span>Node.js</span><span>Express.js</span><span>React.js</span><span>REST APIs</span></div>
+              <div class="proj-actions">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="proj-btn">Code</a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--accent">Live Demo</a>
+                <button type="button" class="proj-details-btn" data-open-project="placement">Case Study &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card reveal" data-tilt data-tilt-max="9" data-project="sales">
+            <div class="card-glare"></div>
+            <div class="proj-banner proj-banner--teal">
+              <div class="proj-banner-top"><span class="proj-icon-box">ML</span><span class="live-chip"><i></i>Repository Placeholder</span></div>
+              <div class="proj-banner-emblem"><span class="emblem-tag">Forecasting &amp; Data Intelligence</span></div>
+            </div>
+            <div class="proj-content">
+              <span class="proj-kicker proj-kicker--teal">PYTHON MACHINE LEARNING SYSTEM</span>
+              <h3 class="proj-title">Sales Forecasting System</h3>
+              <p class="proj-desc">Predictive analytics system for estimating future sales trends using machine-learning models and interactive data visualizations.</p>
+              <p class="proj-feat-label">KEY FEATURES:</p>
+              <ul class="proj-features">
+                <li>Sales trend forecasting using XGBoost, Random Forest, and Prophet.</li>
+                <li>Predictive analytics with model comparison and forecasting insights.</li>
+                <li>MongoDB-backed data storage and visualization-ready reporting.</li>
+              </ul>
+              <div class="proj-tags"><span>Python</span><span>Machine Learning</span><span>XGBoost</span><span>Random Forest</span><span>Prophet</span><span>MongoDB</span></div>
+              <div class="proj-actions">
+                <a href="#" class="proj-btn" aria-disabled="true">GitHub: Add Link</a>
+                <a href="#" class="proj-btn proj-btn--teal" aria-disabled="true">Demo: Add Link</a>
+                <button type="button" class="proj-details-btn" data-open-project="sales">Case Study &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card reveal" data-tilt data-tilt-max="9" data-project="admission">
+            <div class="card-glare"></div>
+            <div class="proj-banner proj-banner--blue">
+              <div class="proj-banner-top"><span class="proj-icon-box">AI</span><span class="live-chip live-chip--green"><i></i>Production</span></div>
+              <div class="proj-banner-emblem"><span class="emblem-tag">RAG Architecture + Vector Search</span></div>
+            </div>
+            <div class="proj-content">
+              <span class="proj-kicker proj-kicker--blue">FULL-STACK AI APPLICATION</span>
+              <h3 class="proj-title">AI-Powered College Admission Enquiry System</h3>
+              <p class="proj-desc">Full-stack admission enquiry assistant retrieving accurate, context-aware answers from institutional documents via semantic vector search.</p>
+              <p class="proj-feat-label">KEY FEATURES:</p>
+              <ul class="proj-features">
+                <li>React.js conversational UI connected to Node.js &amp; Express.js REST APIs.</li>
+                <li>LangChain RAG pipeline with vector embeddings for grounded query responses.</li>
+                <li>Scalable MongoDB storage for institutional records and enquiry logs.</li>
+              </ul>
+              <div class="proj-tags"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>LangChain</span><span>RAG</span></div>
+              <div class="proj-actions">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="proj-btn">Code</a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--blue">Preview</a>
+                <button type="button" class="proj-details-btn" data-open-project="admission">Case Study &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card reveal" data-tilt data-tilt-max="9" data-project="fraud">
+            <div class="card-glare"></div>
+            <div class="proj-banner proj-banner--rose">
+              <div class="proj-banner-top"><span class="proj-icon-box">CNN</span><span class="live-chip"><i></i>GitHub + Drive Docs</span></div>
+              <div class="proj-banner-emblem"><span class="emblem-tag">Deep Learning Damage Verifier</span></div>
+            </div>
+            <div class="proj-content">
+              <span class="proj-kicker proj-kicker--rose">AI COMPUTER VISION + FULL-STACK</span>
+              <h3 class="proj-title">Automated Vehicle Insurance Fraud Detection</h3>
+              <p class="proj-desc">End-to-end automated claim verification system pairing a MERN application with a Python Flask CNN model for vehicle damage authenticity analysis.</p>
+              <p class="proj-feat-label">KEY FEATURES:</p>
+              <ul class="proj-features">
+                <li>Automated image inspection using CNN image processing via Python Flask API.</li>
+                <li>Structured claim intake, fraud confidence scoring, and adjuster review UI.</li>
+                <li>Complete system architecture, data-flow specs, and MongoDB audit logs.</li>
+              </ul>
+              <div class="proj-tags"><span>React.js</span><span>Node.js</span><span>MongoDB</span><span>Python Flask</span><span>CNN</span><span>Image Processing</span></div>
+              <div class="proj-actions">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="proj-btn">Code</a>
+                <a href="#replace-with-drive-link" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn--rose">Docs</a>
+                <button type="button" class="proj-details-btn" data-open-project="fraud">Case Study &rarr;</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VERIFIABLE CODING & OPEN SOURCE PROOF ==================== -->
+    <section class="proof-section section" id="proof">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--cyan">VERIFIABLE ENGINEERING PROOF</span>
+          <h2 class="section-title">Problem Solving &amp; Open Source</h2>
+          <p class="section-desc">Consistent algorithmic practice in Java &amp; Python backed by public repositories and real full-stack deployments.</p>
+        </div>
+
+        <div class="proof-grid">
+          <!-- LeetCode Card -->
+          <article class="proof-card reveal" data-tilt data-tilt-max="7">
+            <div class="card-glare"></div>
+            <div class="proof-card-head">
+              <div>
+                <span class="mini-badge mini-badge--gold">ALGORITHMIC PRACTICE</span>
+                <h3>LeetCode &amp; Core CS</h3>
+              </div>
+              <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer" class="proof-ext-link">Open Profile &rarr;</a>
+            </div>
+            <p class="proof-desc">Active problem solving across arrays, trees, graphs, dynamic programming, and SQL queries — supporting TCS Prime technical evaluation.</p>
+            <div class="proof-bars">
+              <div class="pbar-row"><span>Data Structures &amp; Algorithms</span><strong>Strong</strong><div class="pbar"><i style="width:92%;background:#38bdf8"></i></div></div>
+              <div class="pbar-row"><span>DBMS &amp; SQL Query Design</span><strong>Strong</strong><div class="pbar"><i style="width:88%;background:#a78bfa"></i></div></div>
+              <div class="pbar-row"><span>OOP &amp; Operating Systems</span><strong>Solid</strong><div class="pbar"><i style="width:86%;background:#2dd4bf"></i></div></div>
+            </div>
+          </article>
+
+          <!-- GitHub Activity Card -->
+          <article class="proof-card reveal" data-tilt data-tilt-max="7">
+            <div class="card-glare"></div>
+            <div class="proof-card-head">
+              <div>
+                <span class="mini-badge mini-badge--cyan">OPEN SOURCE &amp; REPOS</span>
+                <h3>GitHub Engineering Activity</h3>
+              </div>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="proof-ext-link">View GitHub &rarr;</a>
+            </div>
+            <p class="proof-desc">Clean commit histories, modular MERN/Spring Boot backends, RAG prototypes, and documented system architectures.</p>
+            <div class="gh-heatmap" id="ghHeatmap" aria-label="GitHub contribution activity">
+              <p class="proof-desc">Add the verified GitHub profile URL to enable live repository activity.</p>
+            </div>
+            <div class="proof-metrics-row">
+              <div><strong>4</strong><span>Full-Stack / AI Systems</span></div>
+              <div><strong>6</strong><span>Verified Certs</span></div>
+              <div><strong>9.41</strong><span>B.Tech CGPA</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & 6 DUAL-VERIFIED 3D FLIP CERTS ==================== -->
+    <section class="experience-section section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--blue">CAREER TRAJECTORY</span>
+          <h2 class="section-title">Experience &amp; Certifications</h2>
+          <p class="section-desc">Industry frontend development paired with cloud, database, deep learning, automation, and GitHub credentials.</p>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-line" aria-hidden="true"></div>
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card" data-tilt data-tilt-max="7">
+              <div class="card-glare"></div>
+              <div class="timeline-meta">
+                <span class="timeline-date">August 2025 &ndash; December 2025</span>
+                <span class="timeline-loc">Remote / Virtual Internship</span>
+              </div>
+              <h3 class="timeline-role">Frontend Developer</h3>
+              <p class="timeline-company">Edunet</p>
+              <ul class="timeline-bullets">
+                <li>Built 5+ responsive and interactive web applications using React.js, JavaScript, HTML, and CSS, improving usability and cross-device responsiveness.</li>
+                <li>Integrated RESTful APIs with frontend components to retrieve and display dynamic application data efficiently.</li>
+                <li>Optimized data rendering and reusable UI components to improve application responsiveness and user experience.</li>
+              </ul>
+              <div class="proj-tags"><span>React.js</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>REST APIs</span><span>UI/UX Optimization</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="certs-block">
+          <div class="section-kicker section-kicker--center reveal">
+            <span>6 VERIFIED CERTIFICATIONS &bull; HOVER OR TAP TO FLIP IN 3D</span>
+          </div>
+
+          <div class="flip-grid">
+            <div class="cert-flip-card reveal" tabindex="0">
+              <div class="cert-flip-inner">
+                <div class="cert-face cert-front">
+                  <span class="cert-issuer cert-issuer--aws">AMAZON WEB SERVICES</span>
+                  <h3>AWS Certified Cloud Practitioner</h3>
+                  <span class="cert-hint">Flip for dual verification &rarr;</span>
+                </div>
+                <div class="cert-face cert-back">
+                  <p>Validated AWS cloud architecture, core compute/storage services, IAM security, and cloud deployment practices.</p>
+                  <div class="cert-links">
+                    <a href="https://www.credly.com/" target="_blank" rel="noopener noreferrer" class="panel-link">Verify Official Credential &rarr;</a>
+                    <a href="certificates/aws.pdf" target="_blank" rel="noopener noreferrer" class="panel-link panel-link--muted">View Certificate PDF &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-flip-card reveal" tabindex="0">
+              <div class="cert-flip-inner">
+                <div class="cert-face cert-front">
+                  <span class="cert-issuer cert-issuer--mongo">MONGODB UNIVERSITY</span>
+                  <h3>MongoDB Associate Developer</h3>
+                  <span class="cert-hint">Flip for dual verification &rarr;</span>
+                </div>
+                <div class="cert-face cert-back">
+                  <p>Certified in schema modeling, aggregation pipelines, indexing performance, and production CRUD operations.</p>
+                  <div class="cert-links">
+                    <a href="https://www.credly.com/" target="_blank" rel="noopener noreferrer" class="panel-link">Verify Official Credential &rarr;</a>
+                    <a href="https://drive.google.com/file/d/1cVR1b4sWuj__h5qpP1r-Tlfv5AhQf6Fb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="panel-link panel-link--muted">View Certificate (Drive) &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-flip-card reveal" tabindex="0">
+              <div class="cert-flip-inner">
+                <div class="cert-face cert-front">
+                  <span class="cert-issuer cert-issuer--azure">MICROSOFT AZURE</span>
+                  <h3>Microsoft Azure Administrator</h3>
+                  <span class="cert-hint">Flip for dual verification &rarr;</span>
+                </div>
+                <div class="cert-face cert-back">
+                  <p>Hands-on administration across Azure identities, governance, virtual networking, compute, and monitoring.</p>
+                  <div class="cert-links">
+                    <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer" class="panel-link">Verify Official Credential &rarr;</a>
+                    <a href="certificates/azure.pdf" target="_blank" rel="noopener noreferrer" class="panel-link panel-link--muted">View Certificate PDF &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-flip-card reveal" tabindex="0">
+              <div class="cert-flip-inner">
+                <div class="cert-face cert-front">
+                  <span class="cert-issuer cert-issuer--nvidia">NVIDIA DEEP LEARNING INSTITUTE</span>
+                  <h3>Fundamentals of Deep Learning</h3>
+                  <span class="cert-hint">Flip for credential &rarr;</span>
+                </div>
+                <div class="cert-face cert-back">
+                  <p>Competency in deep learning workflows, training neural networks, and GPU-accelerated model development concepts.</p>
+                  <div class="cert-links">
+                    <a href="https://drive.google.com/file/d/1egnrFWl6kDe0mJPyDL27px1ua-OvhmHa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="panel-link">Open Certificate (Drive) &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-flip-card reveal" tabindex="0">
+              <div class="cert-flip-inner">
+                <div class="cert-face cert-front">
+                  <span class="cert-issuer cert-issuer--rpa">RPA CERTIFICATION</span>
+                  <h3>Robotic Process Automation</h3>
+                  <span class="cert-hint">Flip for credential &rarr;</span>
+                </div>
+                <div class="cert-face cert-back">
+                  <p>Validated automation fundamentals for designing and operating repeatable, reliable business process workflows.</p>
+                  <div class="cert-links">
+                    <a href="https://drive.google.com/file/d/1ilDqEIaO9vAmjsSnhGX63MEQPoCxdTtC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="panel-link">Open Certificate (Drive) &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cert-flip-card reveal" tabindex="0">
+              <div class="cert-flip-inner">
+                <div class="cert-face cert-front">
+                  <span class="cert-issuer cert-issuer--github">GITHUB CERTIFICATION</span>
+                  <h3>GitHub Foundations</h3>
+                  <span class="cert-hint">Flip for credential &rarr;</span>
+                </div>
+                <div class="cert-face cert-back">
+                  <p>Certified in GitHub collaboration, repository workflows, version control fundamentals, and developer best practices.</p>
+                  <div class="cert-links">
+                    <a href="https://drive.google.com/file/d/1IT9eJTr9TBeZpeuJKp8Af4TPpKSYEEf6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="panel-link">Open Certificate (Drive) &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CURRICULUM VITAE / RESUME DOSSIER ==================== -->
+    <section class="dossier-section section" id="dossier">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-pill section-pill--blue">CURRICULUM VITAE</span>
+          <h2 class="section-title">Want to Know More About My Journey?</h2>
+          <p class="section-desc">Explore my technical background, projects, education, and professional experience.</p>
+          <span class="heading-bar" aria-hidden="true"></span>
+        </div>
+
+        <div class="dossier-card reveal">
+          <div class="dossier-preview-col">
+            <div class="pdf-mock-card" data-tilt data-tilt-max="8">
+              <div class="card-glare"></div>
+              <div class="pdf-mock-head">
+                <span class="pdf-filename">resume_hemanth.pdf</span>
+                <span class="pdf-ats">ATS Verified</span>
+              </div>
+              <div class="pdf-mock-body">
+                <h4>RAVADA HEMANTH</h4>
+                <p>2300032944cseelge@gmail.com &bull; +91 9014189399</p>
+                <div class="pdf-lines">
+                  <span class="line-blue" style="width:42%"></span>
+                  <span style="width:94%"></span>
+                  <span style="width:82%"></span>
+                  <span class="line-purple" style="width:48%"></span>
+                  <span style="width:90%"></span>
+                  <span style="width:74%"></span>
+                </div>
+              </div>
+            </div>
+            <small class="dossier-caption">*Source PDF document downloadable and previewable inline.</small>
+          </div>
+
+          <div class="dossier-info-col">
+            <span class="mini-badge mini-badge--cyan">UPDATED FOR 2026 / 2027</span>
+            <h3>Comprehensive Engineering Dossier</h3>
+            <p>
+              Includes documented achievements, software engineering coursework from KL University (9.41 CGPA),
+              Edunet internship responsibilities, 6 verified industry certifications, and full-stack AI projects.
+            </p>
+            <div class="dossier-checks">
+              <span>&#10003; Selected for TCS Prime role</span>
+              <span>&#10003; KL University CSE (9.41 CGPA)</span>
+              <span>&#10003; 6 Industry Certifications</span>
+              <span>&#10003; Production MERN &amp; RAG stack</span>
+            </div>
+            <div class="dossier-actions">
+              <a href="resume_hemanth.pdf" download="Ravada_Hemanth_Resume.pdf" class="btn-dossier-primary">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Download Resume</span>
+              </a>
+              <button type="button" class="btn-ghost" id="openResumePreviewBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>View Resume</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOCIAL WORK (STRICTLY HIDDEN UNTIL HOVER/CLICK) ==================== -->
+    <section class="sw-section" id="social-work">
+      <div class="container">
+        <div class="sw-header reveal">
+          <span class="sw-pill">SOCIAL WORK &amp; COMMUNITY OUTREACH</span>
+          <h2 class="sw-title">Social Work</h2>
+          <p class="sw-intro">
+            Field outreach and rural community engagement conducted in
+            <strong>Chandragudem, Andhra Pradesh</strong> (Dec 2024).
+            <span class="sw-hint">Hover or click any topic below to view field photos.</span>
+          </p>
+        </div>
+
+        <div class="sw-list" id="swList">
+          <article class="sw-row reveal" tabindex="0" role="button" data-index="0" data-img="assessts/a.jpg" data-title="Community Dialogue &amp; Local Needs" data-meta="Chandragudem, Andhra Pradesh &bull; 28 Dec 2024" data-matter="Interacted directly with village residents to listen to everyday household challenges, gather ground-level feedback, and document priority community needs.">
+            <div class="sw-row-left">
+              <span class="sw-num">01</span>
+              <div class="sw-text">
+                <h3 class="sw-row-title">Community Dialogue &amp; Local Needs</h3>
+                <p class="sw-row-desc">Direct conversations with local residents in Chandragudem to understand civic and household challenges firsthand.</p>
+              </div>
+            </div>
+            <div class="sw-row-right"><span class="sw-tag">Hover / Click to View</span><span class="sw-arrow" aria-hidden="true">&rarr;</span></div>
+          </article>
+
+          <article class="sw-row reveal" tabindex="0" role="button" data-index="1" data-img="assessts/b.jpg" data-title="Senior Resident Outreach" data-meta="Chandragudem, Andhra Pradesh &bull; 28 Dec 2024" data-matter="Visited rural homes alongside student volunteers to speak with senior community members and record welfare, health, and accessibility feedback.">
+            <div class="sw-row-left">
+              <span class="sw-num">02</span>
+              <div class="sw-text">
+                <h3 class="sw-row-title">Senior Resident Outreach</h3>
+                <p class="sw-row-desc">Door-to-door engagement with village elders to document welfare awareness and local support requirements.</p>
+              </div>
+            </div>
+            <div class="sw-row-right"><span class="sw-tag">Hover / Click to View</span><span class="sw-arrow" aria-hidden="true">&rarr;</span></div>
+          </article>
+
+          <article class="sw-row reveal" tabindex="0" role="button" data-index="2" data-img="assessts/c.jpg" data-title="Household Awareness Drive" data-meta="Chandragudem, Andhra Pradesh &bull; 28 Dec 2024" data-matter="Collaborated as a student outreach group to connect with families across the village, sharing awareness information and building trust on the ground.">
+            <div class="sw-row-left">
+              <span class="sw-num">03</span>
+              <div class="sw-text">
+                <h3 class="sw-row-title">Household Awareness Drive</h3>
+                <p class="sw-row-desc">Grassroots team initiative connecting with families to spread practical awareness and collect community inputs.</p>
+              </div>
+            </div>
+            <div class="sw-row-right"><span class="sw-tag">Hover / Click to View</span><span class="sw-arrow" aria-hidden="true">&rarr;</span></div>
+          </article>
+
+          <article class="sw-row reveal" tabindex="0" role="button" data-index="3" data-img="assessts/d.jpg" data-title="On-Ground Field Survey &amp; Reporting" data-meta="Chandragudem, Andhra Pradesh &bull; 28 Dec 2024" data-matter="Conducted structured field survey sessions with teammates, capturing geo-tagged observations to support community impact documentation.">
+            <div class="sw-row-left">
+              <span class="sw-num">04</span>
+              <div class="sw-text">
+                <h3 class="sw-row-title">On-Ground Field Survey &amp; Reporting</h3>
+                <p class="sw-row-desc">Coordinated student fieldwork documenting verified ground observations for social impact reporting.</p>
+              </div>
+            </div>
+            <div class="sw-row-right"><span class="sw-tag">Hover / Click to View</span><span class="sw-arrow" aria-hidden="true">&rarr;</span></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="sw-hover-card" id="swHoverCard" aria-hidden="true">
+        <div class="sw-hover-inner" id="swHoverInner">
+          <img id="swHoverImg" src="" alt="" />
+          <div class="sw-hover-caption">
+            <span id="swHoverMeta">Chandragudem, AP</span>
+            <strong id="swHoverTitle">Field Photo</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sw-modal-backdrop" id="swModalBackdrop"></div>
+      <div class="sw-modal" id="swModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <button type="button" class="sw-modal-close" id="swModalClose" aria-label="Close image">&times;</button>
+        <div class="sw-modal-stage">
+          <button type="button" class="sw-modal-nav sw-modal-prev" id="swModalPrev" aria-label="Previous photo">&larr;</button>
+          <img id="swModalImg" src="" alt="Social work field photo" />
+          <button type="button" class="sw-modal-nav sw-modal-next" id="swModalNext" aria-label="Next photo">&rarr;</button>
+        </div>
+        <div class="sw-modal-body">
+          <span class="sw-modal-meta" id="swModalMeta"></span>
+          <h3 class="sw-modal-title" id="swModalTitle"></h3>
+          <p class="sw-modal-matter" id="swModalMatter"></p>
+          <span class="sw-modal-counter" id="swModalCounter">1 / 4</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CONTACT FOOTER WITH WEB3FORMS ==================== -->
+  <footer class="contact-section section" id="contact">
+    <div class="float-thumb float-thumb--tl" aria-hidden="true"><span>AI Admission RAG</span><small>LangChain &bull; Vector Search</small></div>
+    <div class="float-thumb float-thumb--tr" aria-hidden="true"><span>TCS Prime Select</span><small>9.41 CGPA &bull; KL University</small></div>
+    <div class="float-thumb float-thumb--bl" aria-hidden="true"><span>Placement Portal</span><small>MERN &bull; Live on Render</small></div>
+
+    <svg class="swirl-accent swirl-accent--footer" viewBox="0 0 190 142" fill="none" aria-hidden="true">
+      <path class="swirl-path" pathLength="1" d="M -15 74 C 16 74, 34 134, 8 134 C -18 134, -18 52, 26 52 C 64 52, 94 130, 68 130 C 42 130, 32 12, 96 12 C 148 12, 160 130, 134 130 C 108 130, 118 42, 178 -6" />
+    </svg>
+
+    <div class="container contact-grid">
+      <div class="contact-left reveal">
+        <p class="contact-kicker">CONTACT ME</p>
+        <h2 class="contact-headline">Work inquiry, Internship or Job opportunities? Send Message.</h2>
+        <p class="contact-note">Have an opportunity or an exciting project? Let's build something meaningful together.</p>
+
+        <div class="contact-chips">
+          <button class="contact-chip" data-copy="2300032944cseelge@gmail.com" type="button">
+            <span>2300032944cseelge@gmail.com</span>
+            <small class="copy-status">Copy</small>
+          </button>
+          <a class="contact-chip" href="tel:+919014189399">
+            <span>+91 9014189399</span>
+            <small>Call</small>
+          </a>
+        </div>
+      </div>
+
+      <!-- Working Web3Forms Contact Form -->
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your free key from web3forms.com -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+        <input type="hidden" name="from_name" value="Portfolio Contact — Ravada Hemanth" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>Your Name</span>
+            <input type="text" name="name" required placeholder="Recruiter / Hiring Manager" />
+          </label>
+          <label class="form-field">
+            <span>Email Address</span>
+            <input type="email" name="email" required placeholder="you@company.com" />
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>Inquiry / Role Type</span>
+          <select name="subject">
+            <option value="Full-Time Software Engineering Role">Full-Time Software Engineering Role</option>
+            <option value="Internship Opportunity">Internship Opportunity</option>
+            <option value="Freelance / AI & Full-Stack Project">Freelance / AI &amp; Full-Stack Project</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>Message</span>
+          <textarea name="message" rows="4" required placeholder="Share role details, interview timeline, or project goals..."></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary form-submit" id="formSubmitBtn">
+          <span>Send Message</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="container footer-bar">
+      <div class="footer-socials">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="resume_hemanth.pdf" download="Ravada_Hemanth_Resume.pdf">Resume</a>
+      </div>
+      <p class="footer-copy">Made with passion &bull; &copy; 2026 Ravada Hemanth</p>
+    </div>
+  </footer>
+
+  <!-- ==================== CASE-STUDY PROJECT MODAL ==================== -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-top">
+      <span class="mini-badge mini-badge--cyan" id="modalTag">PROJECT</span>
+      <button class="drawer-close" id="modalCloseBtn" aria-label="Close project case study">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <h3 class="modal-title" id="modalTitle">Project Title</h3>
+
+    <div class="modal-tabs" id="modalTabs" role="tablist">
+      <button type="button" class="modal-tab is-active" data-tab="overview" role="tab">Overview</button>
+      <button type="button" class="modal-tab" data-tab="architecture" role="tab">System Architecture</button>
+      <button type="button" class="modal-tab" data-tab="demo" role="tab">Demo Preview</button>
+      <button type="button" class="modal-tab" data-tab="challenges" role="tab">Challenges &amp; Trade-offs</button>
+    </div>
+
+    <div class="modal-panel" id="modalPanel"></div>
+
+    <div class="modal-actions">
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn-primary" id="modalCodeLink">View Source Code &rarr;</a>
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn-ghost" id="modalDemoLink">Live / Drive Preview</a>
+    </div>
+  </div>
+
+  <!-- ==================== INLINE RESUME PDF MODAL ==================== -->
+  <div class="modal-backdrop" id="resumeModalBackdrop"></div>
+  <div class="resume-modal" id="resumeModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-top">
+      <span class="mini-badge mini-badge--cyan">RESUME_HEMANTH.PDF</span>
+      <div class="resume-modal-controls">
+        <a href="resume_hemanth.pdf" download="Ravada_Hemanth_Resume.pdf" class="proj-btn proj-btn--blue">Download PDF</a>
+        <button class="drawer-close" id="resumeModalClose" aria-label="Close resume preview">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+    </div>
+    <iframe src="resume_hemanth.pdf" title="Ravada Hemanth Resume PDF Preview" class="resume-iframe"></iframe>
+  </div>
+
+  <!-- ==================== CTRL+K COMMAND PALETTE ==================== -->
+  <div class="modal-backdrop" id="cmdBackdrop"></div>
+  <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="cmd-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" /></svg>
+      <input type="text" id="cmdInput" placeholder="Type a command, section, project, or action..." autocomplete="off" />
+      <button type="button" class="cmd-esc" id="cmdCloseBtn">ESC</button>
+    </div>
+    <div class="cmd-list" id="cmdList" role="listbox"></div>
+  </div>
+
+  <!-- ==================== ASK MY PORTFOLIO RESUME ASSISTANT ==================== -->
+  <button type="button" class="chat-fab" id="chatToggleBtn" aria-label="Ask My Portfolio Assistant" aria-expanded="false">
+    <span class="chat-fab-dot" aria-hidden="true"></span>
+    <span>Ask My Portfolio</span>
+  </button>
+
+  <section class="chat-drawer" id="chatDrawer" aria-hidden="true" aria-label="Resume Assistant">
+    <div class="chat-head">
+      <div>
+        <strong>Hemanth AI Assistant</strong>
+        <small>Resume-Grounded Q&amp;A &bull; RAG Ready</small>
+      </div>
+      <button type="button" class="drawer-close" id="chatCloseBtn" aria-label="Close assistant">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg chat-msg--bot">
+        Hi! Ask me anything about Ravada Hemanth's skills, RAG projects, TCS Prime selection, Edunet internship, education, or certifications.
+      </div>
+    </div>
+
+    <div class="chat-chips" id="chatChips">
+      <button type="button" data-q="Tell me about his RAG AI project">RAG AI Project</button>
+      <button type="button" data-q="What is his TCS Prime achievement and CGPA?">TCS Prime &amp; CGPA</button>
+      <button type="button" data-q="Summarize his Edunet internship">Edunet Internship</button>
+      <button type="button" data-q="List his certifications and tech stack">Certs &amp; Stack</button>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask about skills, projects, availability..." autocomplete="off" />
+      <button type="submit" aria-label="Send question">&rarr;</button>
+    </form>
+  </section>
+
+  <!-- ==================== SCROLL PROGRESS RING ==================== -->
+  <button class="scroll-progress" id="scrollProgressBtn" aria-label="Scroll to top">
+    <svg class="progress-svg" viewBox="0 0 56 56" aria-hidden="true">
+      <circle class="progress-track" cx="28" cy="28" r="24" />
+      <circle class="progress-bar" id="progressBar" cx="28" cy="28" r="24" />
+    </svg>
+    <span class="progress-value" id="progressValue">0%</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
